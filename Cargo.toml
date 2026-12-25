@@ -1,0 +1,19 @@
+[package]
+name = "fjell-lib-redis"
+description = "Single-key create, conditional replacement and removal of scoped Fjell Items in Redis."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+repository = "https://github.com/fjellgrunn/rust-lib-redis"
+publish = false
+include = ["src/**", "tests/**", "examples/**", "fixtures/**", "docs/**", "AGENTS.md", "LICENSE", "README.md", "Cargo.toml", "Cargo.lock"]
+
+
+[dependencies]
+serde_json = "1"
+fjell-store-codec = { git = "https://github.com/fjellgrunn/rust-store-codec", rev = "76282c99f10e72a7dcf1d3153a267ee9643e9eec" }
+fjell-core = { git = "https://github.com/fjellgrunn/rust-core", rev = "a602d1ae9855724473ce6608e3fe611f3bc51943" }
+fjell-types = { git = "https://github.com/fjellgrunn/rust-types", rev = "30fabcb2547019050ce87bb88fb2a0e5c5b86843" }
+fjell-validation = { git = "https://github.com/fjellgrunn/rust-validation", rev = "3a6840a1b4d2cd8f3fe49d2b20e1df134fb1c66f" }
+redis = { version = "1.8.5", default-features = false }

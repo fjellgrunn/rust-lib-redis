@@ -1,0 +1,19 @@
+{
+  "format": "fjell.selection/1",
+  "component": "lib-redis",
+  "repository": "fjellgrunn/rust-lib-redis",
+  "language": "rust",
+  "version": "0.1.0",
+  "distribution": "source",
+  "question": "Does the caller know the complete key and need a conditional edit?",
+  "why": "A roster screen can cache registration zero for one team season and change a shirt only if the cached record still matches the one it showed. One Redis command decides each outcome.",
+  "constraints": "For listing children, use MongoDB or SQL. For an immutable historical report, use a snapshot store. A cache with eviction or expiry cannot establish that a customer record has ceased to exist.",
+  "verify": [
+    "export FJELL_REDIS_URL=redis://127.0.0.1:6379",
+    "cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings",
+    "cargo test --locked && cargo run --locked --example demo && cargo package --locked --list"
+  ],
+  "example": "examples/demo.rs",
+  "playbook": "docs/playbooks.md",
+  "expected": "The example updates registration zero to shirt 17, reads it back and removes only its own matching record."
+}
