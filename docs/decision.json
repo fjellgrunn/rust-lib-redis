@@ -5,8 +5,8 @@
   "language": "rust",
   "version": "0.1.0",
   "distribution": "source",
-  "question": "Does the caller know the complete key and need a conditional edit?",
-  "why": "A roster screen can cache registration zero for one team season and change a shirt only if the cached record still matches the one it showed. One Redis command decides each outcome.",
+  "question": "Can this operation use a single key with a conditional write or an expiry?",
+  "why": "Perform scoped key lookups, create once and conditionally replace or remove an Item in Redis. A successful replacement preserves the remaining expiry.",
   "constraints": "For listing children, use MongoDB or SQL. For an immutable historical report, use a snapshot store. A cache with eviction or expiry cannot establish that a customer record has ceased to exist.",
   "verify": [
     "export FJELL_REDIS_URL=redis://127.0.0.1:6379",
@@ -15,5 +15,5 @@
   ],
   "example": "examples/demo.rs",
   "playbook": "docs/playbooks.md",
-  "expected": "The example updates registration zero to shirt 17, reads it back and removes only its own matching record."
+  "expected": "The conditional update changes one field on record 0 to 17. The read returns 17. The conditional removal deletes only that matching value."
 }

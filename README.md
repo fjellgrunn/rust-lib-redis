@@ -1,10 +1,24 @@
-[![Fjell · Rust · Redis](docs/cover.jpg)](https://getfjell.com/)
+# fjell-lib-redis · Rust
 
-# Fjell Redis for Rust
+Perform scoped key lookups, create once and conditionally replace or remove an Item in Redis. A successful replacement preserves the remaining expiry.
 
-**Does the caller know the complete key and need a conditional edit?** A roster screen can cache registration zero for one team season and change a shirt only if the cached record still matches the one it showed. One Redis command decides each outcome.
+[Source release 0.1.0](https://github.com/fjellgrunn/rust-lib-redis/tree/3b10ca18e5c45938c74a86af96ea6a2355d3b3d4) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-[Runnable example](examples/demo.rs) · [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Fjell field guide](https://getfjell.com/)
+## Replace one value
+
+Read a complete Item and use it as the expected value in a conditional replacement. If the value changed or expired, re-read before retrying. Test that an update preserves the remaining lifetime of an expiring key.
+
+**Public API** · `RedisStore`
+
+## Install in an application
+
+Use Rust 1.89 or later with Git. Add this line under `[dependencies]` in `Cargo.toml`.
+
+```toml
+fjell-lib-redis = { git = "https://github.com/fjellgrunn/rust-lib-redis", rev = "3b10ca18e5c45938c74a86af96ea6a2355d3b3d4" }
+```
+
+[API reference](https://getfjell.com/lib-redis.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-lib-redis) · [Dependencies](https://getfjell.com/architecture.html?language=rust#part-lib-redis)
 
 ## Run the example
 
@@ -15,6 +29,11 @@ Run an isolated local Redis instance with scripting and `KEEPTTL` support. CI us
 export FJELL_REDIS_URL=redis://127.0.0.1:6379
 cargo run --locked --example demo
 ```
+
+The conditional update changes one field on record 0 to 17. The read returns 17. The conditional removal deletes only that matching value.
+
+<details>
+<summary>Sample application · fixture values and source</summary>
 
 The example updates registration zero to shirt 17, reads it back and removes only its own matching record.
 
@@ -67,6 +86,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 ```
+
+</details>
 
 ## When to use it
 

@@ -2,13 +2,13 @@
 
 ## Choose the boundary
 
-Does the caller know the complete key and need a conditional edit? A roster screen can cache registration zero for one team season and change a shirt only if the cached record still matches the one it showed. One Redis command decides each outcome.
+Perform scoped key lookups, create once and conditionally replace or remove an Item in Redis. A successful replacement preserves the remaining expiry.
 
 For listing children, use MongoDB or SQL. For an immutable historical report, use a snapshot store. A cache with eviction or expiry cannot establish that a customer record has ceased to exist.
 
-## A delayed shirt edit
+## Retry a conditional change
 
-1. Authenticate the operator and obtain permission for the registration's team and season. Build a codec from a trusted scope. Fetch the full registration. A projection with just a shirt and position cannot stand in for it.
+1. Authorize the caller for the complete record and parent path. Build the codec with a trusted scope. Read the full Item to compare on replacement. A partial view cannot serve as the expected value.
 2. Derive a revision with the same identity. Apply approved fields and application event timestamps. Request `replace(old, revised)`.
 3. On conflict, re-read. Absence might mean expiry. Check the source of truth before deciding to create another cached copy. If the value changed, show the new revision and ask for a fresh edit.
 4. On timeout, compare an authoritative read with the expected result and your operation identifier. Equality alone cannot attribute the write to this request. Preserve uncertainty and reconcile. Never reset the TTL to hide a conflict.
@@ -29,7 +29,7 @@ cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked && cargo run --locked --example demo && cargo package --locked --list
 ```
 
-The example updates registration zero to shirt 17, reads it back and removes only its own matching record.
+The conditional update changes one field on record 0 to 17. The read returns 17. The conditional removal deletes only that matching value.
 
 The Lua script needs GET, SET, DEL and EVAL. Document the server, persistence and eviction settings separately. The suite uses standalone loopback Redis and does not exercise failover or cluster routing.
 
